@@ -57,7 +57,7 @@
      <p class="summary">I design and build backend systems with Python and SQL. My work in AI and machine learning focuses on computer vision.</p>
      <div class="cta-row">
        <a class="button primary" href="#projects"><svg><use href="#tiles"/></svg>View projects</a>
-       <a class="button outline" href="Haady-Palekar-Resume.pdf" download><svg><use href="#download"/></svg>Download résumé</a>
+       <a class="button outline" href="Haady-Palekar-Resume.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#link"/></svg>View résumé (PDF)</a>
      </div>
     </div>
    </div>
@@ -65,7 +65,7 @@
   <section id="projects" class="section"><div class="wrap">
     <div class="section-head">
      <h2>Selected projects<span>.</span></h2>
-     <div class="tabs" role="group" aria-label="Filter projects">
+     <div class="tabs" hidden role="group" aria-label="Filter projects">
       <button aria-pressed="true" data-filter="all">All</button>
       <button aria-pressed="false" data-filter="ai">AI &amp; ML</button>
       <button aria-pressed="false" data-filter="backend">Backend</button>
@@ -73,8 +73,19 @@
      </div>
     </div>
     <span class="sr" id="result" role="status"></span>
-    <div id="cards"></div>
-    <noscript><p>Explore my projects on <a href="https://github.com/haady7">GitHub</a>.</p></noscript>
+    <div id="cards">
+      <div class="project-fallback">
+        <p>Explore the projects on GitHub</p>
+        <ul>
+          <li><a href="https://github.com/haady7/Real-Time-Stock-Management-System-for-Retail-Store">Real-Time Stock Management System</a></li>
+          <li><a href="https://github.com/haady7/hand-gesture-recognition-system">Hand Gesture Recognition System</a></li>
+          <li><a href="https://github.com/haady7/ecommerce-price-tracker">PriceWatch — Flask price tracker</a></li>
+          <li><a href="https://github.com/haady7/orderflow-ecommerce-api">OrderFlow — FastAPI checkout and payments</a></li>
+          <li><a href="https://github.com/haady7/distributed-url-analytics">LinkPulse — URL shortener and click analytics</a></li>
+          <li><a href="https://github.com/haady7/upi-data-engineering-pipeline">UPI data pipeline</a></li>
+        </ul>
+      </div>
+    </div>
   </div></section>
   <section id="skills" class="section"><div class="wrap skills-layout">
     <div><h2>Technical skills<span>.</span></h2><p class="lede">Python and SQL are the tools I use most, from writing API endpoints to checking data before it reaches a dashboard.</p></div>
@@ -113,7 +124,7 @@
 </main>
 <footer><div class="wrap foot">
   <span>© 2026 Haady Palekar</span>
-  <div><a href="https://github.com/haady7" target="_blank" rel="noopener noreferrer">GitHub</a><a href="Haady-Palekar-Resume.pdf" download>Résumé</a><a href="#home">Back to top</a></div>
+  <div><a href="https://github.com/haady7" target="_blank" rel="noopener noreferrer">GitHub</a><a href="Haady-Palekar-Resume.pdf" download>Download résumé</a><a href="#home">Back to top</a></div>
 </div></footer>
 <dialog aria-labelledby="project-title">
   <div class="detail">

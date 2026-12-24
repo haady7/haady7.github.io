@@ -62,6 +62,8 @@ h1 span,h2 span,.role span{color:var(--accent)}
 #projects{background:white;padding-top:55px}
 h2{font-size:clamp(2rem,3.1vw,2.83rem);letter-spacing:-.05em}
 .section-head{justify-content:space-between;margin-bottom:32px;gap:25px}
+.project-fallback{grid-column:1/-1}
+.project-fallback a{color:var(--accent);text-decoration:underline;display:inline-block;padding:6px 0}
 .tabs{gap:5px}
 .tabs button{font-weight:530;color:#5c5953;letter-spacing:-.02em;padding:8px 16px;font-size:.91rem;line-height:1.5;border-radius:30px}
 .tabs button:hover{background:#f5f2ed;color:var(--accent)}
@@ -150,7 +152,7 @@ h2{font-size:clamp(2rem,3.1vw,2.83rem);letter-spacing:-.05em}
 #copy:hover{background:#53514c}
 #copied{position:absolute;top:calc(100% + 9px);font-size:.88rem;right:0;color:#b6f0d9}
 .foot{padding:25px 0;border-top:1px solid #ffffff24;font-size:.87rem;color:#d5d0c7}
-.foot>div{gap:26px;color:#fff}
+.foot>div{gap:12px 26px;color:#fff;flex-wrap:wrap}
 .foot a:hover{color:#f5a785}
 body:has(dialog[open]){overflow:hidden}
 dialog{border:0;background:white;border-radius:20px;padding:0;width:min(580px,92vw);max-height:88dvh;box-shadow:0 22px 89px #25170738;color:var(--ink);overscroll-behavior:contain}
@@ -221,7 +223,7 @@ dialog::backdrop{background:#231e1869;backdrop-filter:blur(4px)}
  .lede,.about-layout>div:first-child p{font-size:1rem;margin-top:14px}
  .contact{padding:43px 0 54px;gap:22px}.contact p{font-size:1rem;margin-top:13px}
  .contact-actions{max-width:100%;justify-content:space-between}.email{font-size:.95rem;gap:8px;padding:7px 11px}
- #copy{width:40px;height:40px}.foot{flex-direction:column-reverse;align-items:start;gap:17px;font-size:.85rem}
+ #copy{width:40px;height:40px}.foot>div{column-gap:16px}.foot{flex-direction:column-reverse;align-items:start;gap:17px;font-size:.85rem}
  .detail{padding:29px 22px 25px}.detail h2{font-size:1.85rem}.detail h3{font-size:1.15rem}
 }
 @media(max-width:395px){

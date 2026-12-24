@@ -9,11 +9,11 @@ const projects=[
   headline:'Shelf monitoring',stack:['YOLOv8','OpenCV','Roboflow','Python','Google Colab'],
   intro:'Detects empty and filled shelf sections in store footage so staff can see where to restock.',
   problem:'A store can have inventory in the back room and an empty shelf on the shop floor. A sales database alone can miss that gap.',
-  solution:'Our team used Roboflow to prepare shelf images and YOLOv8 to classify shelf regions as filled or empty. OpenCV draws the detections over each frame, making it easier to review low-stock alerts.',
+  solution:'Our team used Roboflow to prepare shelf images and YOLOv8 to classify shelf regions as filled or empty. OpenCV draws the detections over each frame, so staff can spot empty sections.',
   tip:'Project output',step:'The annotated image above comes from the repository. The boxes show the areas that the model identified on a store shelf.',image:'assets/shelf.webp'},
  {key:'hand',name:'Hand Gesture Recognition System',college:true,type:'ai',repo:'hand-gesture-recognition-system',
   headline:'Webcam gesture classification',stack:['MediaPipe','TensorFlow','OpenCV','Python','Keras'],
-  intro:'Turns a static hand pose captured by a webcam into a text label, such as “peace” or “thumbs up”.',
+  intro:'Reconstructs a webcam demo that labels static hand poses such as “peace” and “thumbs up” using a pretrained model.',
   problem:'A camera captures the whole scene, but the useful signal for a gesture is the relative position of the fingers.',
   solution:'MediaPipe detects 21 landmarks on one hand. The Python pipeline passes their coordinates to a Keras classifier, then OpenCV draws the hand skeleton and predicted label over the video.',
   tip:'Scope',step:'The repository reconstructs the webcam inference pipeline. The original model and label files are required separately. The project covers a limited set of gestures.'},
@@ -55,7 +55,7 @@ function hand(){
 function art(p){
  const covers={
   price:'<div class="mini-chart"><div class="mini-top"><img src="assets/headphones.webp" alt=""><span>Sony WH-1000XM5<small>Price history</small></span><b>₹24,990</b></div><svg viewBox="0 0 261 88"><path d="M1 20H260M1 42H260M1 64H260" stroke="#e4e2d8" stroke-dasharray="3 3"/><path d="M1 10L22 18 35 14 56 33 69 31 83 28 100 44 120 31 137 37 148 32 168 47 191 58 211 46 227 57 242 53 258 66V88H1Z" fill="#faece4"/><path d="M1 10L22 18 35 14 56 33 69 31 83 28 100 44 120 31 137 37 148 32 168 47 191 58 211 46 227 57 242 53 258 66" fill="none" stroke="#b44927" stroke-linejoin="round" stroke-width="2.8"/><circle r="3" fill="#b44927" cx="258" cy="66"/><path d="M0 80H260" stroke="#46805b" stroke-dasharray="4 3" stroke-width="1.4"/></svg></div>',
-  order:'<div class="mini-code"><div class="dots"><i></i><i></i><i></i><span>OrderFlow API</span></div><div class="post"><b>POST</b> /api/v1/orders/checkout</div><div class="snippet">{<br>&nbsp;&nbsp;<em>"order_id"</em>: <strong>1024</strong>,<br>&nbsp;&nbsp;<em>"status"</em>: <b>"pending"</b><br>}</div></div>',
+  order:'<div class="mini-code"><div class="dots"><i></i><i></i><i></i><span>OrderFlow API · Response excerpt</span></div><div class="post"><b>POST</b> /api/v1/orders/checkout</div><div class="snippet">{<br>&nbsp;&nbsp;<em>"id"</em>: <strong>1024</strong>,<br>&nbsp;&nbsp;<em>"status"</em>: <b>"pending_payment"</b><br>}</div></div>',
   shelf:'<img src="assets/shelf.webp" alt=""><div class="viewfinder"><i></i><i></i><i></i><i></i></div>',
   hand:hand(),
   link:'<div class="link-chart"><div>'+icon('link')+' LinkPulse</div><div class="bars">'+[16,22,36,23,44,51,39,68,59,38,48,79,61,66,91,86,100].map(n=>'<i style="height:'+n+'%"></i>').join('')+'</div></div>',
@@ -91,6 +91,7 @@ $$('[data-filter]').forEach(el=>el.addEventListener('click',()=>{
  });
  $('#result').textContent=count+' project'+(count===1?'':'s')+' shown';
 }));
+$('.tabs').hidden=false;
 const menu=$('.menu-btn');
 function toggleNav(open){
  $('header').classList.toggle('open',open);
