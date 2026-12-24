@@ -4,11 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfaf7">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      const device = window.matchMedia('(prefers-color-scheme: dark)');
+      const key = 'haady-portfolio-theme';
+      let choice, button;
+      try { choice = localStorage.getItem(key); } catch {}
+
+      function renderTheme() {
+        const dark = choice === 'dark' || (choice !== 'light' && device.matches);
+        root.dataset.theme = dark ? 'dark' : 'light';
+        themeColor.content = dark ? '#171716' : '#fbfaf7';
+        if (button) {
+          button.setAttribute('aria-pressed', String(dark));
+          button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        }
+      }
+
+      renderTheme();
+      device.addEventListener('change', renderTheme);
+      window.addEventListener('storage', event => {
+        if (event.key === key || event.key === null) {
+          choice = event.newValue;
+          renderTheme();
+        }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        button = document.getElementById('theme-toggle');
+        renderTheme();
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          renderTheme();
+          try { localStorage.setItem(key, choice); } catch {}
+        });
+      });
+    })();
+  </script>
   <title>Haady Palekar — Software Developer</title>
   <meta name="description" content="Mumbai-based software developer working with Python, APIs, SQL and computer vision. Explore Haady Palekar’s projects and resume.">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/inter.woff2">
-  <link rel="stylesheet" href="style.css?v=50949ba9">
+  <link rel="stylesheet" href="style.css?v=e771e70f">
   <script src="portfolio.js?v=70b6a6c5" defer></script>
 </head>
 <body>
@@ -33,7 +72,10 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
  <div class="wrap bar">
-  <a href="#home" class="brand" aria-label="Haady Palekar home"><img width="66" height="36" alt="" src="assets/mark.svg"></a>
+  <a href="#home" class="brand" aria-label="Haady Palekar home"><svg aria-hidden="true" viewBox="0 0 77 43">
+<path fill="currentColor" d="M6 5h8v12h12V5h8v33h-8V24H14v14H6zM39 5h14c16 0 16 23 0 23h-6v10h-8zm8 7v9h6c6.5 0 6.5-9 0-9z"/>
+<circle fill="var(--mark)" cx="68" cy="34" r="4.7"/>
+</svg></a>
   <nav id="nav" aria-label="Main">
     <a href="#home" aria-current="location">Home</a>
     <a href="#projects">Projects</a>
@@ -42,6 +84,13 @@
   </nav>
   <div class="end">
     <a title="GitHub profile" class="profile" aria-label="Haady on GitHub" href="https://github.com/haady7" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg></a>
+    <button hidden id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/>
+      </svg>
+    </button>
     <a class="button dark" href="#contact"><svg><use href="#email"/></svg>Get in touch</a>
     <button type="button" class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav"><svg><use href="#dots"/></svg></button>
   </div>
