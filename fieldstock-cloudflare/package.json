@@ -1,0 +1,14 @@
+{
+  "name":"fieldstock",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "deploy":"wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "dev":"wrangler d1 migrations apply DB --local && wrangler dev"
+  },
+  "devDependencies":{"wrangler":"4.92.0"},
+  "cloudflare":{"bindings":{
+    "OWNER_KEY":{"description":"Create and keep a NEW random 32-character alphanumeric password using a password manager. This is your private FieldStock owner login, not a Cloudflare API token."},
+    "DB":{"description":"Create a fresh D1 database for this business."}
+  }}
+}
